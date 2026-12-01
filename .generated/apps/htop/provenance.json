@@ -12,16 +12,12 @@
   },
   "refresh": {
     "metadata": {
-      "lastAttemptAt": "2026-11-18T12:53:18.584Z",
-      "lastSuccessAt": "2026-11-18T12:53:18.584Z"
+      "lastAttemptAt": "2026-11-28T18:01:16.080Z",
+      "lastSuccessAt": "2026-11-28T18:01:16.080Z"
     },
     "releases": {
-      "lastAttemptAt": "2026-11-22T12:25:39.932Z",
-      "lastSuccessAt": "2026-11-21T12:22:41.141Z",
-      "incident": {
-        "category": "rate-limit",
-        "consecutiveFailures": 1
-      }
+      "lastAttemptAt": "2026-11-30T15:06:35.375Z",
+      "lastSuccessAt": "2026-11-30T15:06:35.375Z"
     }
   }
 }

@@ -32,9 +32,9 @@ const headings = { 2: "h2", 3: "h3" } as const;
 const Heading = headings[headingLevel];
 ---
 
-<article class="min-h-32 min-w-0">
+<article class="h-full min-h-32 min-w-0">
   <CardLink
-    class="flex min-h-32 cursor-pointer gap-4 overflow-hidden p-4"
+    class="flex h-full min-h-32 cursor-pointer gap-4 overflow-hidden p-4"
     data-app-card-link
     href={`/apps/${app.slug}/`}>
     <Image
@@ -47,7 +47,7 @@ const Heading = headings[headingLevel];
       height={64}
     />
     <div class="min-w-0 grow overflow-hidden">
-      <div class="flex min-w-0 items-center gap-2">
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
         <Heading class="truncate font-semibold" data-app-card-name>
           {app.name}
         </Heading>

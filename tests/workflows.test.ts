@@ -29,6 +29,17 @@ test("automation commits generated state but never application manifests", async
   }
 });
 
+test("CI reports required checks for merge queue groups", async () => {
+  const workflow = await readFile(".github/workflows/ci.yml", "utf8");
+
+  assert.match(workflow, /^on:\n {2}pull_request:\n {2}merge_group:\n/m);
+  assert.match(
+    workflow,
+    /BASE_SHA: \$\{\{ github\.event\.merge_group\.base_sha \|\| github\.event\.pull_request\.base\.sha \}\}/
+  );
+  assert.match(workflow, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+});
+
 test("refresh batch artifacts extract into the directory expected by the finalizer", async () => {
   const workflow = await readFile(".github/workflows/catalog-refresh.yml", "utf8");
 
@@ -48,5 +59,17 @@ test("repository statistics use the public GitHub token", async () => {
   assert.match(
     workflow.slice(statistics),
     /GITHUB_TOKEN: \$\{\{ secrets\.PUBLIC_GITHUB_TOKEN \}\}\n\s+run: pnpm run update-downloads/
+  );
+});
+
+test("release refreshes authenticate with the public GitHub token", async () => {
+  const workflow = await readFile(".github/workflows/catalog-refresh.yml", "utf8");
+  const batch = workflow.indexOf("- name: Refresh batch");
+  const upload = workflow.indexOf("- name: Upload batch result");
+
+  assert.ok(batch !== -1 && upload > batch);
+  assert.match(
+    workflow.slice(batch, upload),
+    /GITHUB_TOKEN: \$\{\{ secrets\.PUBLIC_GITHUB_TOKEN \}\}\n\s+run: pnpm run run-refresh-batch/
   );
 });
